@@ -5,13 +5,19 @@
 A minimal axum service on
 [easypeasyops/platform](https://github.com/easypeasyops/platform), started from
 [app-template](https://github.com/easypeasyops/app-template)'s `rust-template`. It answers
-`{"hello":"world"}` on `/`; staging is `http://staging.rust-hello.localhost`.
+`{"hello":"world"}` on `/`.
 
 The app lives in `apps/rust-hello/`: the service (`src/`), its image (`Dockerfile`,
 proven by `scripts/smoke.sh`), its values for the platform's service chart
 (`deploy/service/values.yaml`, `deploy/envs/<env>.yaml`) and its SLOs
 (`deploy/prometheus/slos.yaml`). app-template's README explains each piece and the app
 contract they fill in.
+
+**Not deployed.** The platform took rust-hello off the cluster on 2026-12-07
+([platform #552](https://github.com/easypeasyops/platform/pull/552)): its code and values
+stay here, but no environment runs it. To bring it back, add
+`apps/rust-hello/` (its project and env files) to the platform repo again, as in the
+platform README's "Onboarding an app".
 
 ## Develop
 
@@ -29,7 +35,7 @@ docker build -t rust-hello:dev . && scripts/smoke.sh
 Bump `version` in `apps/rust-hello/Cargo.toml` (via PR), merge, then tag the merge commit
 `rust-hello/vX.Y.Z` and push the tag. The release's notes hold the image's digest: set it
 as `image.digest` in `apps/rust-hello/deploy/envs/staging.yaml` (a PR; Argo CD deploys it
-on merge), then the same digest in `prod.yaml`.
+on merge, once the app is deployed again), then the same digest in `prod.yaml`.
 
 ## SLO burn-rate alerts
 
