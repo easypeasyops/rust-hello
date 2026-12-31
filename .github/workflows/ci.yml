@@ -35,14 +35,14 @@ jobs:
   # equal; Renovate moves them together).
   rust-check:
     needs: scope
-    uses: easypeasyops/platform/.github/workflows/reusable-rust-check.yml@2512fcec25d0e66ca73204232e6fd9c7fa8671cd # platform.lock
+    uses: easypeasyops/platform/.github/workflows/reusable-rust-check.yml@199414065fb1f5bf8a07ea060510085039381174 # platform.lock
     with:
       run: ${{ needs.scope.outputs.full == 'true' }}
       working-directory: apps/rust-hello
 
   rust-image:
     needs: scope
-    uses: easypeasyops/platform/.github/workflows/reusable-image.yml@2512fcec25d0e66ca73204232e6fd9c7fa8671cd # platform.lock
+    uses: easypeasyops/platform/.github/workflows/reusable-image.yml@199414065fb1f5bf8a07ea060510085039381174 # platform.lock
     with:
       run: ${{ needs.scope.outputs.full == 'true' }}
       context: apps/rust-hello
@@ -75,7 +75,7 @@ jobs:
         if: needs.scope.outputs.full == 'true'
         with:
           repository: easypeasyops/platform
-          ref: 2512fcec25d0e66ca73204232e6fd9c7fa8671cd # platform.lock
+          ref: 199414065fb1f5bf8a07ea060510085039381174 # platform.lock
           path: platform
           persist-credentials: false
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
