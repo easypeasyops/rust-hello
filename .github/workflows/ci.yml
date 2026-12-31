@@ -57,7 +57,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     env:
-      CHART: oci://ghcr.io/easypeasyops/charts/service@sha256:cb34625b241a94a6291a98c9e91173ff1604aa3956d6e949afb7424923a99c08 # 1.15.0
+      CHART: oci://ghcr.io/easypeasyops/charts/service@sha256:3db5766237cfc59739f1cbad677091cb74ce811d63496e81e71e8e027aeedef5 # 1.16.0
       CRDS: https://raw.githubusercontent.com/datreeio/CRDs-catalog/501527ab9c40c827144c8f45945b25a023e344ce
       KUBECONFORM: ghcr.io/yannh/kubeconform:v0.8.0
     steps:
